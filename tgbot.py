@@ -273,7 +273,16 @@ async def settings(update: Update, context: ContextTypes.DEFAULT_TYPE):
     args = update.message.text.split()[1:]
 
     if not args:
-        return await update.message.reply_text("The configuration of other commands results.")
+        help_message = (
+            "nicknames\r\n"
+            "  `/settings nicknames`\r\n"
+            "  `/settings nicknames nickname1 nickname2`\r\n"
+            "\r\n"
+            "period\r\n"
+            "  `/settings period`\r\n"
+            "  `/settings period 30`\r\n"
+        )
+        return await update.message.reply_text(help_message, parse_mode="Markdown")
 
     if len(args) > 2:
             return await update.message.reply_text(f"🚨 /settings can accept only `field` or `field value`, given {args}")
